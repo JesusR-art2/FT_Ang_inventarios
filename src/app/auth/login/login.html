@@ -1,0 +1,61 @@
+<div class="login-container">
+    <mat-card class="login-card">
+        <mat-card-header>
+            <mat-card-title>Iniciar Sesión</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+            <form [formGroup]="loginForm" (ngSumbit)="onSumbit()">
+                
+                <!-- Campo Email-->
+                 <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Correo electrónico</mat-label>
+                    <input matInput formControlName="email" type="email" placeholder="correo@ejemplo.com">
+                    <mat-icon matSuffix>email</mat-icon>
+
+                    @if (loginForm.get('email')?.touched){
+                       <ng-container>
+                        @if (loginForm.get('email')?.hasError('required')){
+                            <mat-error>El correo es obligatorio</mat-error>
+                        } @else if (loginForm.get('email')?.hasError('email')){
+                            <mat-error>Ingresa un correo válido</mat-error>
+                        }
+                       </ng-container>
+                    }
+                 </mat-form-field>
+
+                 <!-- Campo contraseña-->
+                  <mat-form-field appearance="outline" class="full-width">
+                    <mat-label>Contraseña</mat-label>
+                    <input matInput formControlName="password" type="password">
+                    <mat-icon matSuffix>Lock</mat-icon>
+
+                    @if (loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched){
+                        <mat-error>La contraseña es obligatoria</mat-error>
+                    }
+                    @else if(loginForm.get('password')?.hasError('minLength') && loginForm.get('password')?.touched){
+                        <mat-error>La contraseña debe tener al menos 8 caracteres</mat-error>
+                    }
+                  </mat-form-field>
+
+                  @if (mensajeError){
+                    <p class="error-mensaje">{{ mensajeError }} </p>
+                  }
+
+                  <!-- Botón Submit -->
+                   <button mat-raised-button color="primary" type="submit" class="full-width" [disabled]="cargando">
+                    @if (cargando) {
+                        <mat-spinner diameter="20"></mat-spinner>
+                    } @else{
+                        Iniciar Sesión
+                    }
+                    </button>
+
+            </form>
+        </mat-card-content>
+
+        <mat-card-actions>
+            <p>¿No tienes cuenta?<a routerLink="/auth/register">Registrate aquí</a></p>
+            </mat-card-actions>
+    </mat-card>
+</div>

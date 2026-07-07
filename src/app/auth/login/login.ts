@@ -41,7 +41,7 @@ export class Login {
       password: ['', [Validators.required, Validators.minLength(8)]]
     });
   }
-  onSumbit(): void {
+  onSubmit(): void {
     if (this.loginForm.invalid){
       this.loginForm.markAllAsTouched();
       return;

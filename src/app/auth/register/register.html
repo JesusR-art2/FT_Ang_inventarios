@@ -1,1 +1,183 @@
-<p>register works!</p>
+<div class="register-container">
+    <div class ="info-side">
+        <h1>Sistema de inventarios</h1>
+        <p>una aplicación web para gestionar el inventario y ventas de una empresa.</p>
+        <ul>
+            <h2>Gestión de Clientes:</h2>
+            <li>Registro, actualización, búsqueda y eliminación de clientes.
+                 Permite buscar por documento, nombre, y ver historial de compras.</li>
+            <h2>Gestión de Productos:</h2>     
+            <li>Control del inventario con código único, nombre, marca, precio y stock.
+                 Incluye paginación, búsqueda por marca, y actualización por código.</li>    
+            <h2>Gestión de Proveedores:</h2>
+            <li>Administración de proveedores con RUC, nombre, contacto, email, teléfono y dirección.
+                 Búsqueda por RUC, nombre o contacto.</li>
+            <h2>Gestión de Ventas:</h2>
+            <li>Registro de ventas con búsqueda de productos y clientes, cálculo automático de totales, y generación de comprobantes.</li>              
+        </ul>
+    </div>
+    <div class="form-side">
+        <mat-card class="register-card">
+            <mat-card-header>
+                <mat-card-title>Crear Cuenta</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+                <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+                    <div class="form-row">
+                    <div class="form-column">     
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Documento</mat-label>
+                        <input matInput formControlName="documento" type="text">
+                        <mat-icon matSuffix>numbers</mat-icon>
+                        
+                        @if(registerForm.get('documento')?.touched){
+                            <ng-container>
+                                @if (registerForm.get('documento')?.hasError('required')){
+                                    <mat-error>El documento es obligatorio</mat-error>
+                                } @else if (registerForm.get('documento')?.hasError('minLength')){
+                                    <mat-error>Minimo 10 caracteres</mat-error>
+                                }
+                            </ng-container>
+                        }
+                    </mat-form-field>
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Nombre</mat-label>
+                        <input matInput formControlName="nombre" type="text">
+                        <mat-icon matSuffix>person</mat-icon>
+                        
+                        @if(registerForm.get('nombre')?.touched){
+                            <ng-container>
+                                @if (registerForm.get('nombre')?.hasError('required')){
+                                    <mat-error>El nombre es obligatorio</mat-error>
+                                } @else if (registerForm.get('nombre')?.hasError('minLength')){
+                                    <mat-error>Minimo 4 caracteres</mat-error>
+                                }
+                            </ng-container>
+                        }
+                    </mat-form-field>
+                    
+                    
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Apellido</mat-label>
+                        <input matInput formControlName="apellido" type="text">
+                        <mat-icon matSuffix>person</mat-icon>
+                        
+                        @if(registerForm.get('apellido')?.touched){
+                            <ng-container>
+                                @if (registerForm.get('apellido')?.hasError('required')){
+                                    <mat-error>El apellido es obligatorio</mat-error>
+                                } @else if (registerForm.get('apellido')?.hasError('minLength')){
+                                    <mat-error>Minimo 4 caracteres</mat-error>
+                                }
+                            </ng-container>
+                        }
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Correo Electronico</mat-label>
+                        <input matInput formControlName="email" type="email">
+                        <mat-icon matSuffix>person</mat-icon>
+                        
+                        @if(registerForm.get('email')?.touched){
+                            <ng-container>
+                                @if (registerForm.get('email')?.hasError('required')){
+                                    <mat-error>El correo es obligatorio</mat-error>
+                                } @else if (registerForm.get('email')?.hasError('email')){
+                                    <mat-error>Ingresa un correo válido</mat-error>
+                                }
+                            </ng-container>
+                        }
+                    </mat-form-field>
+                    </div>
+
+                    <div class="form-column">
+
+                     <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Contraseña</mat-label>
+                        <input matInput formControlName="password" type="password">
+                        <mat-icon matSuffix>person</mat-icon>
+                        @if(registerForm.get('password')?.touched){
+                            <ng-container>
+                                @if (registerForm.get('password')?.hasError('required')){
+                                    <mat-error>La contraseña es obligatoria</mat-error>
+                                } @else if (registerForm.get('password')?.hasError('minLength')){
+                                    <mat-error>Minimo 8 caracteres</mat-error>
+                                } @else if (registerForm.get('password')?.hasError('pattern')){
+                                    <mat-error>Debe contener mayúscula, minúscula, número y carácter especial (@.,#$!%*?&)</mat-error>
+                                }
+                            </ng-container>
+                        }
+                    </mat-form-field>
+
+                    <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Confirmar Contraseña</mat-label>
+                        <input matInput formControlName="confirmPassword" type="password">
+                        <mat-icon matSuffix>person</mat-icon>
+                            @if(registerForm.get('confirmPassword')?.touched){
+                                <ng-container>
+                                    @if (registerForm.get('confirmPassword')?.hasError('required')){
+                                        <mat-error>Confirmar contraseña es obligatorio</mat-error>
+                                    } @else if (registerForm.hasError('passwordNoCoinciden')){
+                                        <mat-error>Las contraseñas no coinciden</mat-error>
+                                    }
+                                </ng-container>
+                            }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Telefono</mat-label>
+                        <input matInput formControlName="telefono" type="text">
+                        <mat-icon matSuffix>person</mat-icon>
+                            @if(registerForm.get('telefono')?.touched){
+                                <ng-container>
+                                    @if (registerForm.get('telefono')?.hasError('required')){
+                                        <mat-error>Telefono es obligatorio</mat-error>
+                                    } @else if (registerForm.get('telefono')?.hasError('minLength')){
+                                        <mat-error>Telefono debe tener 10 caracteres</mat-error>
+                                    } @else if (registerForm.get('telefono')?.hasError('pattern')){
+                                        <mat-error>Telefono debe contener solo números</mat-error>
+                                    }
+                                </ng-container>
+                            }
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="full-width">
+                        <mat-label>Direccion</mat-label>
+                        <input matInput formControlName="direccion" type="text">
+                        <mat-icon matSuffix>person</mat-icon>
+                            @if(registerForm.get('direccion')?.touched){
+                                <ng-container>
+                                    @if (registerForm.get('direccion')?.hasError('required')){
+                                        <mat-error>Direccion es obligatoria</mat-error>
+                                    } @else if (registerForm.get('direccion')?.hasError('minLength')){
+                                        <mat-error>Direccion debe tener al menos 3 caracteres</mat-error>
+                                    } @else if (registerForm.get('direccion')?.hasError('pattern')){
+                                        <mat-error>Direccion debe contener solo letras y números</mat-error>
+                                    }
+                                </ng-container>
+                            }
+                        </mat-form-field>
+                        
+                     @if (mensajeError) {
+                        <p class="error-mensaje">{{ mensajeError }}</p>
+                     }
+                    </div>
+                </div>
+                    <button mat-raised-button color="primary" type="submit" class="full-width">
+                        @if (cargando){
+                            <mat-spinner diameter="24"></mat-spinner>
+                        } @else {
+                            Crear Cuenta
+                        }
+                    </button>
+
+                </form>
+            </mat-card-content>
+
+            <mat-card-actions>
+                <p>¿Ya tienes una cuenta?<a routerLink="/login"> Inicia Sesión aquí</a></p>
+            </mat-card-actions>
+
+        </mat-card>
+    </div>
+</div>

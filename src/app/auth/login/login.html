@@ -1,11 +1,12 @@
 <div class="login-container">
+    <div class="login-side">
     <mat-card class="login-card">
         <mat-card-header>
             <mat-card-title>Iniciar Sesión</mat-card-title>
         </mat-card-header>
 
         <mat-card-content>
-            <form [formGroup]="loginForm" (ngSumbit)="onSumbit()">
+            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
                 
                 <!-- Campo Email-->
                  <mat-form-field appearance="outline" class="full-width">
@@ -28,7 +29,7 @@
                   <mat-form-field appearance="outline" class="full-width">
                     <mat-label>Contraseña</mat-label>
                     <input matInput formControlName="password" type="password">
-                    <mat-icon matSuffix>Lock</mat-icon>
+                    <mat-icon matSuffix>lock</mat-icon>
 
                     @if (loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched){
                         <mat-error>La contraseña es obligatoria</mat-error>
@@ -55,7 +56,19 @@
         </mat-card-content>
 
         <mat-card-actions>
-            <p>¿No tienes cuenta?<a routerLink="/auth/register">Registrate aquí</a></p>
+            <p>¿No tienes cuenta?<a routerLink="/register">Registrate aquí</a></p>
             </mat-card-actions>
     </mat-card>
+    </div>
+    <div class="info-side">
+        <h1> Sistema de Inventarios</h1>
+        <p> Gestiona tu inventario de forma simple y rapida</p>
+        <ul>
+            <li>Registra productos</li>
+            <li>Multi-Usuario</li>
+            <li>Registra categorias</li>
+            <li>Reportes automáticos</li>
+            <li>Registra proveedores</li>
+        </ul>
+    </div>
 </div>

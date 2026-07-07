@@ -1,0 +1,136 @@
+.register-container {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%, #f093fb 100%);
+}
+
+.info-side {
+  order: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(30px, 5vw, 60px);
+  color: white;
+
+  h1 {
+    font-size: clamp(24px, 4vw, 42px);
+    margin-bottom: clamp(12px, 2vw, 16px);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin-top: clamp(16px, 3vw, 20px);
+
+    li {
+      margin-bottom: clamp(6px, 1.5vw, 8px);
+      font-size: clamp(14px, 2vw, 16px);
+    }
+  }
+}
+
+.form-side {
+  order: 2;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.form-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.form-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+
+
+.register-card {
+  width: 100%;
+  max-width: min(700px, 90vw);
+  padding: clamp(20px, 4vw, 32px);
+  border-radius: clamp(16px, 3vw, 20px);
+  background-color: rgba(255, 255, 255, 0.40);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(5px);
+
+  ::ng-deep button[mat-raised-button] {
+    height: clamp(40px, 6vw, 48px);
+    font-size: clamp(14px, 2vw, 16px);
+    font-weight: 600;
+    border-radius: clamp(10px, 2vw, 12px);
+    background: linear-gradient(135deg, #667eea, #764ba2) !important;
+    color: white !important;
+  }
+
+  mat-card-title {
+    font-size: clamp(22px, 3vw, 26px);
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: clamp(6px, 1.5vw, 8px);
+  }
+
+  mat-card-header {
+    margin-bottom: clamp(16px, 3vw, 20px);
+  }
+}
+
+.full-width {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.error-mensaje {
+  color: #f44336;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+mat-card-actions {
+  display: flex;
+  justify-content: center;
+  padding: 16px 0 0 0;
+  
+  p {
+    margin: 0;
+    font-size: 14px;
+    color: #555;
+  }
+  
+  a {
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 4px;
+    transition: color 0.3s ease;
+    
+    &:hover {
+      color: #764ba2;
+      text-decoration: underline;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .register-container {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+}

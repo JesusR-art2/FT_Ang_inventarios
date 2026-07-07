@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 
 
 export interface LoginRequest{
@@ -10,8 +10,9 @@ export interface LoginRequest{
 export interface RegisterRequest{
     nombre: string;
     apellido: string;
-    celular: string;
-    cedula: string;
+    telefono: string;
+    documento: string;
+    direccion: string;
     email: string;
     password: string;
 }
@@ -22,9 +23,11 @@ export interface AuthResponse{
         id: number;
         nombre: string;
         apellido: string;
-        celular: string;
-        cedula: string;
+        telefono: string;
+        documento: string;
+        direccion: string;
         email: string;
+        password: string;
     }
 }
 @Injectable({
@@ -33,10 +36,18 @@ export interface AuthResponse{
 export class AuthService {
     private apiUrl= 'http://localhost:5000/api/auth'
 
+    private autenticadoSubject = new BehaviorSubject<boolean>(this.hayTokenGuardado());
+    public autenticado$: Observable <boolean> = this.autenticadoSubject.asObservable();
+
     constructor(private http: HttpClient){}
 
     login(credentials: LoginRequest): Observable<AuthResponse> {
-      return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials);  
+      return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials).pipe(
+        tap((response)=>{
+            this.guardarToken(response.token);
+            this.autenticadoSubject.next(true);
+        })
+      );
     }
     register(user: RegisterRequest): Observable<AuthResponse>{
         return this.http.post<AuthResponse>(`${this.apiUrl}/register`, user);
@@ -52,9 +63,13 @@ export class AuthService {
     }
     cerrarSesion(): void{
         this.eliminarToken();
+        this.autenticadoSubject.next(false); 
     }
     estaLogueado(): boolean{
         return !!this.obtenerToken();
     }
+    private hayTokenGuardado(): boolean {
+    return !!this.obtenerToken();
+  }
 
 }
